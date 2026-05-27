@@ -17,6 +17,7 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public String register(RegisterRequest request){
         User user = User.builder()
@@ -40,6 +41,6 @@ public class AuthService {
             throw new RuntimeException("Invalid Password!");
         }
 
-        return "Login Successful";
+        return jwtService.generateToken(request.getEmail());
     }
 }
